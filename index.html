@@ -116,6 +116,11 @@
             color: white;
         }
         
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
         /* Header & Navigation */
         header {
             background-color: white;
@@ -264,18 +269,10 @@
             color: var(--primary-color);
         }
         
-        /* Dashboard Section */
-        .dashboard-preview {
-            padding: 100px 0;
-            background-color: #f9fbfd;
-        }
-        
+        /* Dashboard Styles */
         .dashboard-container {
-            background-color: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-top: 40px;
+            min-height: calc(100vh - 80px);
+            padding-top: 100px;
         }
         
         .dashboard-header {
@@ -285,12 +282,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
         }
         
         .dashboard-nav {
             display: flex;
             background-color: var(--light-gray);
             padding: 15px 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
         }
         
         .dashboard-nav-item {
@@ -311,18 +312,23 @@
         .dashboard-content {
             display: flex;
             min-height: 500px;
+            gap: 30px;
         }
         
         .dashboard-sidebar {
             width: 250px;
-            background-color: var(--light-gray);
+            background-color: white;
             padding: 30px;
-            border-right: 1px solid #eaeaea;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
         }
         
         .dashboard-main {
             flex: 1;
-            padding: 30px 40px;
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
         }
         
         .account-summary {
@@ -347,10 +353,9 @@
         }
         
         .stat-card {
-            background-color: white;
+            background-color: var(--light-gray);
             padding: 25px;
             border-radius: var(--border-radius);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
         
         .stat-value {
@@ -360,9 +365,8 @@
         }
         
         .recent-transactions {
-            background-color: white;
+            background-color: var(--light-gray);
             border-radius: var(--border-radius);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             padding: 25px;
         }
         
@@ -375,11 +379,55 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #ddd;
         }
         
         .transaction-item:last-child {
             border-bottom: none;
+        }
+        
+        /* Investment Page Styles */
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .investment-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .investment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .investment-header {
+            padding: 25px;
+            background-color: var(--light-gray);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .investment-body {
+            padding: 25px;
+        }
+        
+        .investment-footer {
+            padding: 20px 25px;
+            background-color: var(--light-gray);
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .investment-return {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0;
         }
         
         /* Security Section */
@@ -556,6 +604,111 @@
             box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.1);
         }
         
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th {
+            background-color: var(--light-gray);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(0, 82, 255, 0.05);
+        }
+        
+        /* Settings Page Styles */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .settings-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .settings-main {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .settings-option {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .settings-option:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+            margin-left: 20px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: var(--transition);
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
         /* Responsive Design */
         @media (max-width: 992px) {
             h1 {
@@ -582,8 +735,10 @@
             
             .dashboard-sidebar {
                 width: 100%;
-                border-right: none;
-                border-bottom: 1px solid #eaeaea;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
             }
         }
         
@@ -636,6 +791,10 @@
                 max-width: 300px;
                 text-align: center;
             }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
         }
         
         /* Animations */
@@ -664,6 +823,104 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        
+        /* Page Content */
+        .page-content {
+            padding-top: 140px;
+            min-height: calc(100vh - 300px);
+        }
+        
+        /* Hidden class for page switching */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Profile Styles */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin-right: 30px;
+        }
+        
+        .profile-info h2 {
+            margin-bottom: 10px;
+        }
+        
+        /* Notification Bell */
+        .notification-bell {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        /* Alert Styles */
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .alert-success {
+            background-color: rgba(52, 199, 89, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 149, 0, 0.1);
+            color: var(--warning-color);
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
     </style>
 </head>
 <body>
@@ -671,15 +928,20 @@
     <header>
         <div class="container">
             <nav class="navbar">
-                <a href="#" class="logo">
+                <a href="#" class="logo" id="homeLink">
                     <i class="fas fa-shield-alt"></i> SecureWealth
                 </a>
                 
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#dashboard">Dashboard</a></li>
-                    <li><a href="#security">Security</a></li>
+                    <li><a href="#" id="featuresLink">Features</a></li>
+                    <li><a href="#" id="investmentsLink">Investments</a></li>
+                    <li><a href="#" id="transfersLink">Transfers</a></li>
+                    <li><a href="#" id="dashboardLink">Dashboard</a></li>
+                    <li><a href="#" id="settingsLink">Settings</a></li>
+                    <li class="notification-bell">
+                        <a href="#" id="notificationsLink"><i class="fas fa-bell"></i></a>
+                        <span class="notification-badge">3</span>
+                    </li>
                     <li><a href="#" id="loginBtn">Login</a></li>
                     <li><a href="#" class="btn btn-primary" id="signupBtn">Sign Up</a></li>
                 </ul>
@@ -691,253 +953,819 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text fade-in">
-                    <h1>Smart Finance Management, <span style="color: var(--primary-color);">Secure</span> & <span style="color: var(--secondary-color);">Simple</span></h1>
-                    <p>SecureWealth combines advanced financial tools with bank-level security in an intuitive interface designed for everyone. Take control of your financial future with our premium fintech solution.</p>
-                    <div class="hero-buttons">
-                        <a href="#" class="btn btn-primary">Get Started Free</a>
-                        <a href="#" class="btn btn-secondary">View Demo</a>
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text fade-in">
+                        <h1>Smart Finance Management, <span style="color: var(--primary-color);">Secure</span> & <span style="color: var(--secondary-color);">Simple</span></h1>
+                        <p>SecureWealth combines advanced financial tools with bank-level security in an intuitive interface designed for everyone. Take control of your financial future with our premium fintech solution.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary" id="getStartedBtn">Get Started Free</a>
+                            <a href="#" class="btn btn-secondary" id="viewDemoBtn">View Demo</a>
+                        </div>
+                    </div>
+                    <div class="hero-image fade-in">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="SecureWealth App Dashboard">
+                        <div class="hero-badge">
+                            <i class="fas fa-lock"></i>
+                            <p>Bank-Level<br>Security</p>
+                        </div>
                     </div>
                 </div>
-                <div class="hero-image fade-in">
-                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="SecureWealth App Dashboard">
-                    <div class="hero-badge">
-                        <i class="fas fa-lock"></i>
-                        <p>Bank-Level<br>Security</p>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Powerful Features for Your Financial Success</h2>
+                    <p>SecureWealth provides everything you need to manage, grow, and protect your wealth</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Smart Investments</h3>
+                        <p>AI-powered investment recommendations tailored to your financial goals and risk tolerance.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Expense Tracking</h3>
+                        <p>Automatically categorize transactions and get insights into your spending habits.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Advanced Security</h3>
+                        <p>Military-grade encryption, biometric authentication, and real-time fraud monitoring.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Instant Transfers</h3>
+                        <p>Send and receive money instantly with zero fees between SecureWealth users.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3>Automated Savings</h3>
+                        <p>Set savings goals and let our smart algorithms automatically save for you.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Financial Planning</h3>
+                        <p>Personalized financial plans with actionable steps to achieve your life goals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section class="security">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Bank-Grade Security You Can Trust</h2>
+                    <p>Your financial data is protected with the highest security standards in the industry</p>
+                </div>
+                
+                <div class="security-grid">
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <h3>Biometric Authentication</h3>
+                        <p>Secure access with fingerprint or facial recognition technology.</p>
+                    </div>
+                    
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>256-Bit Encryption</h3>
+                        <p>All data is encrypted with military-grade security protocols.</p>
+                    </div>
+                    
+                    <div class="security-card fade-in">
+                        <div class="security-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Real-Time Monitoring</h3>
+                        <p>24/7 fraud detection and suspicious activity alerts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Start Your Financial Journey Today</h2>
+                <p>Join over 2 million users who trust SecureWealth with their financial future. No hidden fees, no complicated processes—just smart finance management.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-light" id="ctaGetStartedBtn">Get Started Free</a>
+                    <a href="#" class="btn btn-secondary" id="ctaDemoBtn">Schedule a Demo</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="container dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h3>Welcome back, Alex Johnson</h3>
+                    <p>Last login: Today, 10:24 AM from New York</p>
+                </div>
+                <div>
+                    <button class="btn btn-success" id="addFundsBtn">+ Add Funds</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-nav">
+                <div class="dashboard-nav-item active" data-tab="overview">Overview</div>
+                <div class="dashboard-nav-item" data-tab="accounts">Accounts</div>
+                <div class="dashboard-nav-item" data-tab="investments">Investments</div>
+                <div class="dashboard-nav-item" data-tab="transfers">Transfers</div>
+                <div class="dashboard-nav-item" data-tab="budget">Budget</div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <h4>Quick Actions</h4>
+                    <div class="sidebar-actions">
+                        <button class="btn btn-primary" style="width:100%; margin-bottom: 15px;" id="sendMoneyBtn">Send Money</button>
+                        <button class="btn btn-secondary" style="width:100%; margin-bottom: 15px;" id="payBillsBtn">Pay Bills</button>
+                        <button class="btn btn-secondary" style="width:100%; margin-bottom: 15px;" id="investNowBtn">Invest Now</button>
+                        <button class="btn btn-secondary" style="width:100%; margin-bottom: 15px;" id="withdrawBtn">Withdraw Funds</button>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Financial Health</h4>
+                        <div style="background-color: var(--light-gray); padding: 20px; border-radius: var(--border-radius); margin-top: 15px;">
+                            <p style="color: var(--success-color); font-weight: 600;">Excellent</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                            <p style="font-size: 0.9rem;">Your financial health score is 92/100</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Upcoming Bills</h4>
+                        <div style="margin-top: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Netflix</span>
+                                <span style="font-weight: 600;">$15.99</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Electricity</span>
+                                <span style="font-weight: 600;">$87.50</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Mortgage</span>
+                                <span style="font-weight: 600;">$1,850.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-main">
+                    <div class="account-summary">
+                        <p>Total Balance</p>
+                        <div class="balance">$42,560.89</div>
+                        <p>+ $1,240.65 (2.9%) this month</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p style="color: var(--gray-color);">Income</p>
+                            <div class="stat-value" style="color: var(--success-color);">$8,450.00</div>
+                            <p>This month</p>
+                        </div>
+                        <div class="stat-card">
+                            <p style="color: var(--gray-color);">Expenses</p>
+                            <div class="stat-value" style="color: var(--danger-color);">$3,210.50</div>
+                            <p>This month</p>
+                        </div>
+                        <div class="stat-card">
+                            <p style="color: var(--gray-color);">Invested</p>
+                            <div class="stat-value" style="color: var(--primary-color);">$24,800.00</div>
+                            <p>Total portfolio</p>
+                        </div>
+                        <div class="stat-card">
+                            <p style="color: var(--gray-color);">Savings Goal</p>
+                            <div class="stat-value" style="color: var(--secondary-color);">78%</div>
+                            <p>$15,600 / $20,000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-transactions">
+                        <h3>Recent Transactions</h3>
+                        <div class="transaction-list">
+                            <div class="transaction-item">
+                                <div>
+                                    <p style="font-weight: 600;">Amazon Purchase</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem;">Today, 9:42 AM</p>
+                                </div>
+                                <div style="color: var(--danger-color); font-weight: 600;">-$89.99</div>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p style="font-weight: 600;">Monthly Salary</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem;">Yesterday, 2:30 PM</p>
+                                </div>
+                                <div style="color: var(--success-color); font-weight: 600;">+$5,800.00</div>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p style="font-weight: 600;">Investment Return</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem;">Oct 12, 2023</p>
+                                </div>
+                                <div style="color: var(--success-color); font-weight: 600;">+$420.50</div>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p style="font-weight: 600;">Netflix Subscription</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem;">Oct 10, 2023</p>
+                                </div>
+                                <div style="color: var(--danger-color); font-weight: 600;">-$15.99</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;" id="viewAllTransactions">View All Transactions</button>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Powerful Features for Your Financial Success</h2>
-                <p>SecureWealth provides everything you need to manage, grow, and protect your wealth</p>
+    <!-- Investments Page -->
+    <div id="investmentsPage" class="page">
+        <div class="container page-content">
+            <h1>Investment Portfolio</h1>
+            <p>Manage your investments and explore new opportunities</p>
+            
+            <div class="alert alert-success">
+                <div>
+                    <i class="fas fa-chart-line"></i> Your portfolio is up 3.2% this week. Great job!
+                </div>
+                <button class="btn btn-secondary btn-sm">View Details</button>
             </div>
             
-            <div class="features-grid">
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-chart-line"></i>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p style="color: var(--gray-color);">Total Value</p>
+                    <div class="stat-value" style="color: var(--primary-color);">$24,800.00</div>
+                    <p>+$420.50 (1.7%) today</p>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--gray-color);">Today's Gain</p>
+                    <div class="stat-value" style="color: var(--success-color);">+$420.50</div>
+                    <p>+1.7%</p>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--gray-color);">Total Gain</p>
+                    <div class="stat-value" style="color: var(--secondary-color);">+$3,210.25</div>
+                    <p>+14.8% all time</p>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--gray-color);">Dividends</p>
+                    <div class="stat-value" style="color: var(--warning-color);">$245.80</div>
+                    <p>Last 30 days</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Your Investments</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Shares</th>
+                        <th>Avg Cost</th>
+                        <th>Current Price</th>
+                        <th>Value</th>
+                        <th>Gain/Loss</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tech Growth ETF</strong><br><span style="color: var(--gray-color); font-size: 0.9rem;">Ticker: TECH</span></td>
+                        <td>25</td>
+                        <td>$145.60</td>
+                        <td>$162.40</td>
+                        <td>$4,060.00</td>
+                        <td style="color: var(--success-color);">+$420.00 (+11.5%)</td>
+                        <td><button class="btn btn-secondary btn-sm">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>S&P 500 Index</strong><br><span style="color: var(--gray-color); font-size: 0.9rem;">Ticker: SPY</span></td>
+                        <td>15</td>
+                        <td>$412.30</td>
+                        <td>$428.75</td>
+                        <td>$6,431.25</td>
+                        <td style="color: var(--success-color);">+$246.75 (+4.0%)</td>
+                        <td><button class="btn btn-secondary btn-sm">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Green Energy Fund</strong><br><span style="color: var(--gray-color); font-size: 0.9rem;">Ticker: GREEN</span></td>
+                        <td>40</td>
+                        <td>$78.90</td>
+                        <td>$85.20</td>
+                        <td>$3,408.00</td>
+                        <td style="color: var(--success-color);">+$252.00 (+8.0%)</td>
+                        <td><button class="btn btn-secondary btn-sm">Trade</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Global Bonds</strong><br><span style="color: var(--gray-color); font-size: 0.9rem;">Ticker: BOND</span></td>
+                        <td>55</td>
+                        <td>$102.40</td>
+                        <td>$105.80</td>
+                        <td>$5,819.00</td>
+                        <td style="color: var(--success-color);">+$187.00 (+3.3%)</td>
+                        <td><button class="btn btn-secondary btn-sm">Trade</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 40px;">Recommended Investments</h3>
+            <div class="investment-grid">
+                <div class="investment-card">
+                    <div class="investment-header">
+                        <h4>AI Technology Fund</h4>
+                        <p style="color: var(--gray-color);">High Growth Potential</p>
                     </div>
-                    <h3>Smart Investments</h3>
-                    <p>AI-powered investment recommendations tailored to your financial goals and risk tolerance.</p>
+                    <div class="investment-body">
+                        <p>Invest in the future of artificial intelligence with our curated portfolio of leading AI companies.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Risk Level</p>
+                                <p style="font-weight: 600;">Medium-High</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Min. Investment</p>
+                                <p style="font-weight: 600;">$500</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="investment-footer">
+                        <div class="investment-return" style="color: var(--success-color);">+24.5%</div>
+                        <p>1-year return</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Invest Now</button>
+                    </div>
                 </div>
                 
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-wallet"></i>
+                <div class="investment-card">
+                    <div class="investment-header">
+                        <h4>Sustainable Energy</h4>
+                        <p style="color: var(--gray-color);">ESG Focused</p>
                     </div>
-                    <h3>Expense Tracking</h3>
-                    <p>Automatically categorize transactions and get insights into your spending habits.</p>
+                    <div class="investment-body">
+                        <p>Support the transition to clean energy while earning competitive returns with this ESG-focused fund.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Risk Level</p>
+                                <p style="font-weight: 600;">Medium</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Min. Investment</p>
+                                <p style="font-weight: 600;">$250</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="investment-footer">
+                        <div class="investment-return" style="color: var(--success-color);">+18.2%</div>
+                        <p>1-year return</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Invest Now</button>
+                    </div>
                 </div>
                 
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-alt"></i>
+                <div class="investment-card">
+                    <div class="investment-header">
+                        <h4>Dividend Aristocrats</h4>
+                        <p style="color: var(--gray-color);">Stable Income</p>
                     </div>
-                    <h3>Advanced Security</h3>
-                    <p>Military-grade encryption, biometric authentication, and real-time fraud monitoring.</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-bolt"></i>
+                    <div class="investment-body">
+                        <p>Companies with a history of consistently increasing dividends for 25+ years. Ideal for income-focused investors.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Risk Level</p>
+                                <p style="font-weight: 600;">Low-Medium</p>
+                            </div>
+                            <div>
+                                <p style="color: var(--gray-color); font-size: 0.9rem;">Min. Investment</p>
+                                <p style="font-weight: 600;">$1,000</p>
+                            </div>
+                        </div>
                     </div>
-                    <h3>Instant Transfers</h3>
-                    <p>Send and receive money instantly with zero fees between SecureWealth users.</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-piggy-bank"></i>
+                    <div class="investment-footer">
+                        <div class="investment-return" style="color: var(--success-color);">+12.8%</div>
+                        <p>1-year return</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Invest Now</button>
                     </div>
-                    <h3>Automated Savings</h3>
-                    <p>Set savings goals and let our smart algorithms automatically save for you.</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Financial Planning</h3>
-                    <p>Personalized financial plans with actionable steps to achieve your life goals.</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Dashboard Preview -->
-    <section class="dashboard-preview" id="dashboard">
-        <div class="container">
-            <div class="section-title">
-                <h2>Your Financial Command Center</h2>
-                <p>Experience our intuitive dashboard designed to give you complete control over your finances</p>
+    <!-- Transfers Page -->
+    <div id="transfersPage" class="page">
+        <div class="container page-content">
+            <h1>Money Transfers</h1>
+            <p>Send and receive money instantly with SecureWealth</p>
+            
+            <div class="alert alert-warning">
+                <div>
+                    <i class="fas fa-info-circle"></i> Transfers between SecureWealth users are free and instant.
+                </div>
             </div>
             
-            <div class="dashboard-container">
-                <div class="dashboard-header">
-                    <div>
-                        <h3>Welcome back, Alex</h3>
-                        <p>Last login: Today, 10:24 AM from New York</p>
-                    </div>
-                    <div>
-                        <button class="btn btn-success">+ Add Funds</button>
-                    </div>
-                </div>
-                
-                <div class="dashboard-nav">
-                    <div class="dashboard-nav-item active" data-tab="overview">Overview</div>
-                    <div class="dashboard-nav-item" data-tab="accounts">Accounts</div>
-                    <div class="dashboard-nav-item" data-tab="investments">Investments</div>
-                    <div class="dashboard-nav-item" data-tab="transfers">Transfers</div>
-                    <div class="dashboard-nav-item" data-tab="settings">Settings</div>
-                </div>
-                
-                <div class="dashboard-content">
-                    <div class="dashboard-sidebar">
-                        <h4>Quick Actions</h4>
-                        <div class="sidebar-actions">
-                            <button class="btn btn-primary" style="width:100%; margin-bottom: 15px;">Send Money</button>
-                            <button class="btn btn-secondary" style="width:100%; margin-bottom: 15px;">Pay Bills</button>
-                            <button class="btn btn-secondary" style="width:100%; margin-bottom: 15px;">Invest Now</button>
+            <div class="dashboard-content" style="margin-top: 30px;">
+                <div class="dashboard-sidebar">
+                    <h4>Quick Transfer</h4>
+                    <form id="transferForm" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label for="recipient">Recipient</label>
+                            <select id="recipient" class="form-control" required>
+                                <option value="">Select recipient</option>
+                                <option value="john">John Smith (john@email.com)</option>
+                                <option value="sarah">Sarah Johnson (sarah@email.com)</option>
+                                <option value="mike">Mike Williams (mike@email.com)</option>
+                                <option value="emily">Emily Brown (emily@email.com)</option>
+                            </select>
                         </div>
                         
-                        <div style="margin-top: 30px;">
-                            <h4>Financial Health</h4>
-                            <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); margin-top: 15px;">
-                                <p style="color: var(--success-color); font-weight: 600;">Excellent</p>
-                                <div style="height: 10px; background-color: #eee; border-radius: 5px; margin: 10px 0;">
-                                    <div style="width: 92%; height: 100%; background-color: var(--success-color); border-radius: 5px;"></div>
+                        <div class="form-group">
+                            <label for="amount">Amount ($)</label>
+                            <input type="number" id="amount" class="form-control" placeholder="0.00" min="1" max="10000" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="note">Note (Optional)</label>
+                            <input type="text" id="note" class="form-control" placeholder="Dinner, rent, etc.">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Money</button>
+                    </form>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Recent Recipients</h4>
+                        <div style="margin-top: 15px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; padding: 10px; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                                <div style="width: 40px; height: 40px; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px;">JS</div>
+                                <div>
+                                    <p style="font-weight: 600; margin: 0;">John Smith</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem; margin: 0;">Sent $50 yesterday</p>
                                 </div>
-                                <p style="font-size: 0.9rem;">Your financial health score is 92/100</p>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 15px; padding: 10px; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                                <div style="width: 40px; height: 40px; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px;">SJ</div>
+                                <div>
+                                    <p style="font-weight: 600; margin: 0;">Sarah Johnson</p>
+                                    <p style="color: var(--gray-color); font-size: 0.9rem; margin: 0;">Sent $120 on Oct 10</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-main">
+                    <h3>Transfer History</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Recipient/Sender</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Today, 9:42 AM</td>
+                                <td>John Smith</td>
+                                <td>Dinner last night</td>
+                                <td style="color: var(--danger-color);">-$50.00</td>
+                                <td><span style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday, 2:30 PM</td>
+                                <td>Sarah Johnson</td>
+                                <td>Concert tickets</td>
+                                <td style="color: var(--danger-color);">-$120.00</td>
+                                <td><span style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 12, 2023</td>
+                                <td>Mike Williams</td>
+                                <td>Birthday gift</td>
+                                <td style="color: var(--success-color);">+$100.00</td>
+                                <td><span style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Received</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 10, 2023</td>
+                                <td>Emily Brown</td>
+                                <td>Utility bill split</td>
+                                <td style="color: var(--danger-color);">-$45.50</td>
+                                <td><span style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 8, 2023</td>
+                                <td>Robert Taylor</td>
+                                <td>Freelance payment</td>
+                                <td style="color: var(--success-color);">+$850.00</td>
+                                <td><span style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Received</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 40px;">
+                        <h3>Bank Accounts</h3>
+                        <div class="stats-grid" style="margin-top: 20px;">
+                            <div class="stat-card">
+                                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                    <div style="width: 50px; height: 50px; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px; font-size: 1.5rem;">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <div>
+                                        <p style="font-weight: 600; margin: 0;">Chase Bank</p>
+                                        <p style="color: var(--gray-color); font-size: 0.9rem; margin: 0;">**** 4582</p>
+                                    </div>
+                                </div>
+                                <div class="stat-value">$8,450.20</div>
+                                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;">Transfer Funds</button>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                    <div style="width: 50px; height: 50px; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px; font-size: 1.5rem;">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <p style="font-weight: 600; margin: 0;">SecureWealth Card</p>
+                                        <p style="color: var(--gray-color); font-size: 0.9rem; margin: 0;">**** 7821</p>
+                                    </div>
+                                </div>
+                                <div class="stat-value">$2,150.75</div>
+                                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;">Add Funds</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settingsPage" class="page">
+        <div class="container page-content">
+            <h1>Account Settings</h1>
+            <p>Manage your account preferences and security settings</p>
+            
+            <div class="settings-grid">
+                <div class="settings-sidebar">
+                    <div style="margin-bottom: 30px;">
+                        <div class="profile-avatar">
+                            AJ
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <h3 style="margin-bottom: 5px;">Alex Johnson</h3>
+                            <p style="color: var(--gray-color);">Premium Member</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-nav">
+                        <div class="dashboard-nav-item active" data-settings-tab="profile">Profile</div>
+                        <div class="dashboard-nav-item" data-settings-tab="security">Security</div>
+                        <div class="dashboard-nav-item" data-settings-tab="notifications">Notifications</div>
+                        <div class="dashboard-nav-item" data-settings-tab="privacy">Privacy</div>
+                        <div class="dashboard-nav-item" data-settings-tab="billing">Billing</div>
+                    </div>
+                </div>
+                
+                <div class="settings-main">
+                    <div id="profileSettings" class="settings-tab active">
+                        <h3>Profile Information</h3>
+                        <form id="profileForm" style="margin-top: 20px;">
+                            <div class="form-group">
+                                <label for="profileName">Full Name</label>
+                                <input type="text" id="profileName" class="form-control" value="Alex Johnson">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileEmail">Email Address</label>
+                                <input type="email" id="profileEmail" class="form-control" value="alex.johnson@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profilePhone">Phone Number</label>
+                                <input type="tel" id="profilePhone" class="form-control" value="+1 (555) 123-4567">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileAddress">Address</label>
+                                <input type="text" id="profileAddress" class="form-control" value="123 Main St, New York, NY 10001">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                    
+                    <div id="securitySettings" class="settings-tab">
+                        <h3>Security Settings</h3>
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Biometric Login</h4>
+                                    <p>Use fingerprint or face recognition to log in</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-option">
+                            <div>
+                                <h4>Change Password</h4>
+                                <p>Update your password regularly to keep your account secure</p>
+                                <button class="btn btn-secondary" style="margin-top: 10px;">Change Password</button>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-option">
+                            <div>
+                                <h4>Login History</h4>
+                                <p>Review recent login activity on your account</p>
+                                <button class="btn btn-secondary" style="margin-top: 10px;">View Login History</button>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="dashboard-main">
-                        <div class="account-summary">
-                            <p>Total Balance</p>
-                            <div class="balance">$42,560.89</div>
-                            <p>+ $1,240.65 (2.9%) this month</p>
-                        </div>
-                        
-                        <div class="stats-grid">
-                            <div class="stat-card">
-                                <p style="color: var(--gray-color);">Income</p>
-                                <div class="stat-value" style="color: var(--success-color);">$8,450.00</div>
-                                <p>This month</p>
-                            </div>
-                            <div class="stat-card">
-                                <p style="color: var(--gray-color);">Expenses</p>
-                                <div class="stat-value" style="color: var(--danger-color);">$3,210.50</div>
-                                <p>This month</p>
-                            </div>
-                            <div class="stat-card">
-                                <p style="color: var(--gray-color);">Invested</p>
-                                <div class="stat-value" style="color: var(--primary-color);">$24,800.00</div>
-                                <p>Total portfolio</p>
-                            </div>
-                            <div class="stat-card">
-                                <p style="color: var(--gray-color);">Savings Goal</p>
-                                <div class="stat-value" style="color: var(--secondary-color);">78%</div>
-                                <p>$15,600 / $20,000</p>
+                    <div id="notificationsSettings" class="settings-tab">
+                        <h3>Notification Preferences</h3>
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive account updates via email</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
                             </div>
                         </div>
                         
-                        <div class="recent-transactions">
-                            <h3>Recent Transactions</h3>
-                            <div class="transaction-list">
-                                <div class="transaction-item">
-                                    <div>
-                                        <p style="font-weight: 600;">Amazon Purchase</p>
-                                        <p style="color: var(--gray-color); font-size: 0.9rem;">Today, 9:42 AM</p>
-                                    </div>
-                                    <div style="color: var(--danger-color); font-weight: 600;">-$89.99</div>
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Push Notifications</h4>
+                                    <p>Receive instant alerts on your device</p>
                                 </div>
-                                <div class="transaction-item">
-                                    <div>
-                                        <p style="font-weight: 600;">Monthly Salary</p>
-                                        <p style="color: var(--gray-color); font-size: 0.9rem;">Yesterday, 2:30 PM</p>
-                                    </div>
-                                    <div style="color: var(--success-color); font-weight: 600;">+$5,800.00</div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Transaction Alerts</h4>
+                                    <p>Get notified for all transactions</p>
                                 </div>
-                                <div class="transaction-item">
-                                    <div>
-                                        <p style="font-weight: 600;">Investment Return</p>
-                                        <p style="color: var(--gray-color); font-size: 0.9rem;">Oct 12, 2023</p>
-                                    </div>
-                                    <div style="color: var(--success-color); font-weight: 600;">+$420.50</div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-option">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4>Investment Updates</h4>
+                                    <p>Receive updates on your investments</p>
                                 </div>
-                                <div class="transaction-item">
-                                    <div>
-                                        <p style="font-weight: 600;">Netflix Subscription</p>
-                                        <p style="color: var(--gray-color); font-size: 0.9rem;">Oct 10, 2023</p>
-                                    </div>
-                                    <div style="color: var(--danger-color); font-weight: 600;">-$15.99</div>
-                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Security Section -->
-    <section class="security" id="security">
-        <div class="container">
-            <div class="section-title">
-                <h2>Bank-Grade Security You Can Trust</h2>
-                <p>Your financial data is protected with the highest security standards in the industry</p>
-            </div>
+    <!-- Features Page -->
+    <div id="featuresPage" class="page">
+        <div class="container page-content">
+            <h1>Features & Benefits</h1>
+            <p>Discover all the powerful tools SecureWealth offers to manage your finances</p>
             
-            <div class="security-grid">
-                <div class="security-card fade-in">
-                    <div class="security-icon">
-                        <i class="fas fa-fingerprint"></i>
+            <div class="features-grid" style="margin-top: 40px;">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
                     </div>
-                    <h3>Biometric Authentication</h3>
-                    <p>Secure access with fingerprint or facial recognition technology.</p>
+                    <h3>Investment Portfolio</h3>
+                    <p>Diversify your investments with our curated portfolio options, from low-risk bonds to high-growth tech stocks.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
                 </div>
                 
-                <div class="security-card fade-in">
-                    <div class="security-icon">
-                        <i class="fas fa-lock"></i>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
                     </div>
-                    <h3>256-Bit Encryption</h3>
-                    <p>All data is encrypted with military-grade security protocols.</p>
+                    <h3>Instant Transfers</h3>
+                    <p>Send money to anyone, anywhere, instantly. No hidden fees and bank-level security on every transaction.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
                 </div>
                 
-                <div class="security-card fade-in">
-                    <div class="security-icon">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Goal Tracking</h3>
+                    <p>Set financial goals and track your progress with our intuitive goal-setting tools and personalized recommendations.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Bill Management</h3>
+                    <p>Never miss a payment with automated bill tracking, reminders, and one-click payment options.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h3>Real-Time Monitoring</h3>
-                    <p>24/7 fraud detection and suspicious activity alerts.</p>
+                    <h3>Advanced Security</h3>
+                    <p>Your security is our priority. We use military-grade encryption and real-time fraud monitoring to protect your assets.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Insights</h3>
+                    <p>Get personalized financial insights and recommendations powered by our advanced AI algorithms.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px;">Learn More</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <h2>Ready to get started?</h2>
+                <p>Join millions of users who trust SecureWealth with their financial future.</p>
+                <div style="margin-top: 30px;">
+                    <a href="#" class="btn btn-primary" id="featuresSignupBtn">Sign Up Free</a>
+                    <a href="#" class="btn btn-secondary">Contact Sales</a>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <h2>Start Your Financial Journey Today</h2>
-            <p>Join over 2 million users who trust SecureWealth with their financial future. No hidden fees, no complicated processes—just smart finance management.</p>
-            <div class="cta-buttons">
-                <a href="#" class="btn btn-light">Get Started Free</a>
-                <a href="#" class="btn btn-secondary">Schedule a Demo</a>
-            </div>
-        </div>
-    </section>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -957,10 +1785,10 @@
                 <div class="footer-column">
                     <h3>Product</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Features</a></li>
-                        <li><a href="#">Pricing</a></li>
-                        <li><a href="#">Security</a></li>
-                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#" id="footerFeaturesLink">Features</a></li>
+                        <li><a href="#" id="footerInvestmentsLink">Investments</a></li>
+                        <li><a href="#" id="footerTransfersLink">Transfers</a></li>
+                        <li><a href="#" id="footerDashboardLink">Dashboard</a></li>
                     </ul>
                 </div>
                 
@@ -991,7 +1819,7 @@
         </div>
     </footer>
 
-    <!-- Login Modal -->
+    <!-- Modals (Login & Signup) -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
             <button class="close-modal" id="closeLoginModal">&times;</button>
@@ -1028,7 +1856,6 @@
         </div>
     </div>
 
-    <!-- Signup Modal -->
     <div class="modal" id="signupModal">
         <div class="modal-content">
             <button class="close-modal" id="closeSignupModal">&times;</button>
@@ -1072,14 +1899,170 @@
         </div>
     </div>
 
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeSuccessModal">&times;</button>
+            <div style="text-align: center; padding: 20px;">
+                <div style="width: 80px; height: 80px; background-color: rgba(52, 199, 89, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-check" style="font-size: 2.5rem; color: var(--success-color);"></i>
+                </div>
+                <h2>Success!</h2>
+                <p id="successMessage">Your action was completed successfully.</p>
+                <button class="btn btn-primary" id="closeSuccessBtn" style="margin-top: 20px;">Continue</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Page Management
+        const pages = {
+            home: document.getElementById('homePage'),
+            dashboard: document.getElementById('dashboardPage'),
+            investments: document.getElementById('investmentsPage'),
+            transfers: document.getElementById('transfersPage'),
+            settings: document.getElementById('settingsPage'),
+            features: document.getElementById('featuresPage')
+        };
+        
+        const navLinks = {
+            home: document.getElementById('homeLink'),
+            dashboard: document.getElementById('dashboardLink'),
+            investments: document.getElementById('investmentsLink'),
+            transfers: document.getElementById('transfersLink'),
+            settings: document.getElementById('settingsLink'),
+            features: document.getElementById('featuresLink'),
+            footerFeatures: document.getElementById('footerFeaturesLink'),
+            footerInvestments: document.getElementById('footerInvestmentsLink'),
+            footerTransfers: document.getElementById('footerTransfersLink'),
+            footerDashboard: document.getElementById('footerDashboardLink')
+        };
+        
+        // Function to show a specific page
+        function showPage(pageName) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            if (pages[pageName]) {
+                pages[pageName].classList.add('active');
+                
+                // Update active nav link
+                updateActiveNav(pageName);
+                
+                // Close mobile menu if open
+                closeMobileMenu();
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        // Function to update active navigation link
+        function updateActiveNav(activePage) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to the current page link
+            if (navLinks[activePage]) {
+                navLinks[activePage].classList.add('active');
+            }
+        }
+        
+        // Set up navigation
+        navLinks.home.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+        
+        navLinks.dashboard.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('dashboard');
+        });
+        
+        navLinks.investments.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('investments');
+        });
+        
+        navLinks.transfers.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('transfers');
+        });
+        
+        navLinks.settings.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('settings');
+        });
+        
+        navLinks.features.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('features');
+        });
+        
+        // Footer navigation
+        navLinks.footerFeatures.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('features');
+        });
+        
+        navLinks.footerInvestments.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('investments');
+        });
+        
+        navLinks.footerTransfers.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('transfers');
+        });
+        
+        navLinks.footerDashboard.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('dashboard');
+        });
+        
+        // CTA buttons
+        document.getElementById('getStartedBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSignupModal();
+        });
+        
+        document.getElementById('viewDemoBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('dashboard');
+        });
+        
+        document.getElementById('ctaGetStartedBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSignupModal();
+        });
+        
+        document.getElementById('ctaDemoBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('dashboard');
+        });
+        
+        document.getElementById('featuresSignupBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSignupModal();
+        });
+        
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.querySelector('.nav-links');
+        const mobileNavLinks = document.querySelector('.nav-links');
+        
+        function closeMobileMenu() {
+            mobileNavLinks.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        }
         
         mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+            mobileNavLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileNavLinks.classList.contains('active') 
                 ? '<i class="fas fa-times"></i>' 
                 : '<i class="fas fa-bars"></i>';
         });
@@ -1089,21 +2072,41 @@
         const signupBtn = document.getElementById('signupBtn');
         const loginModal = document.getElementById('loginModal');
         const signupModal = document.getElementById('signupModal');
+        const successModal = document.getElementById('successModal');
         const closeLoginModal = document.getElementById('closeLoginModal');
         const closeSignupModal = document.getElementById('closeSignupModal');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+        const closeSuccessBtn = document.getElementById('closeSuccessBtn');
         const switchToSignup = document.getElementById('switchToSignup');
         const switchToLogin = document.getElementById('switchToLogin');
         
-        loginBtn.addEventListener('click', (e) => {
-            e.preventDefault();
+        function showLoginModal() {
             loginModal.style.display = 'flex';
             signupModal.style.display = 'none';
+            successModal.style.display = 'none';
+        }
+        
+        function showSignupModal() {
+            signupModal.style.display = 'flex';
+            loginModal.style.display = 'none';
+            successModal.style.display = 'none';
+        }
+        
+        function showSuccessModal(message) {
+            document.getElementById('successMessage').textContent = message;
+            successModal.style.display = 'flex';
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'none';
+        }
+        
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginModal();
         });
         
         signupBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            signupModal.style.display = 'flex';
-            loginModal.style.display = 'none';
+            showSignupModal();
         });
         
         closeLoginModal.addEventListener('click', () => {
@@ -1114,16 +2117,22 @@
             signupModal.style.display = 'none';
         });
         
+        closeSuccessModal.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
+        closeSuccessBtn.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
         switchToSignup.addEventListener('click', (e) => {
             e.preventDefault();
-            loginModal.style.display = 'none';
-            signupModal.style.display = 'flex';
+            showSignupModal();
         });
         
         switchToLogin.addEventListener('click', (e) => {
             e.preventDefault();
-            signupModal.style.display = 'none';
-            loginModal.style.display = 'flex';
+            showLoginModal();
         });
         
         // Close modals when clicking outside
@@ -1134,11 +2143,16 @@
             if (e.target === signupModal) {
                 signupModal.style.display = 'none';
             }
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
         });
         
-        // Form Submission with Loading Spinners
+        // Form Submission
         const loginForm = document.getElementById('loginForm');
         const signupForm = document.getElementById('signupForm');
+        const transferForm = document.getElementById('transferForm');
+        const profileForm = document.getElementById('profileForm');
         const loginSpinner = document.getElementById('loginSpinner');
         const signupSpinner = document.getElementById('signupSpinner');
         
@@ -1149,9 +2163,15 @@
             // Simulate API call
             setTimeout(() => {
                 loginSpinner.style.display = 'none';
-                alert('Login successful! Welcome back.');
+                showSuccessModal('Login successful! Welcome back to SecureWealth.');
                 loginModal.style.display = 'none';
                 loginForm.reset();
+                
+                // Redirect to dashboard after successful login
+                setTimeout(() => {
+                    showPage('dashboard');
+                    successModal.style.display = 'none';
+                }, 1500);
             }, 1500);
         });
         
@@ -1171,10 +2191,58 @@
             // Simulate API call
             setTimeout(() => {
                 signupSpinner.style.display = 'none';
-                alert('Account created successfully! Welcome to SecureWealth.');
+                showSuccessModal('Account created successfully! Welcome to SecureWealth.');
                 signupModal.style.display = 'none';
                 signupForm.reset();
+                
+                // Redirect to dashboard after successful signup
+                setTimeout(() => {
+                    showPage('dashboard');
+                    successModal.style.display = 'none';
+                }, 1500);
             }, 1500);
+        });
+        
+        transferForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const recipient = document.getElementById('recipient').value;
+            const amount = document.getElementById('amount').value;
+            const note = document.getElementById('note').value;
+            
+            if (!recipient || !amount) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = transferForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                showSuccessModal(`Successfully sent $${amount} to recipient.`);
+                transferForm.reset();
+                
+                // Close success modal after 2 seconds
+                setTimeout(() => {
+                    successModal.style.display = 'none';
+                }, 2000);
+            }, 1500);
+        });
+        
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showSuccessModal('Profile updated successfully!');
+            
+            // Close success modal after 2 seconds
+            setTimeout(() => {
+                successModal.style.display = 'none';
+            }, 2000);
         });
         
         // Dashboard Tab Navigation
@@ -1187,12 +2255,88 @@
                 // Add active class to clicked item
                 item.classList.add('active');
                 
-                // In a real app, this would load different dashboard content
-                // For this demo, we'll just show an alert
+                // Get the tab name
                 const tabName = item.getAttribute('data-tab');
+                
+                // In a real app, this would load different dashboard content
+                // For this demo, we'll show an alert for non-overview tabs
                 if (tabName !== 'overview') {
-                    alert(`Loading ${tabName} tab... (This would show ${tabName} content in a full application)`);
+                    showSuccessModal(`Loading ${tabName} page... (This would show ${tabName} content in a full application)`);
+                    
+                    // Close success modal after 2 seconds
+                    setTimeout(() => {
+                        successModal.style.display = 'none';
+                    }, 2000);
                 }
+            });
+        });
+        
+        // Settings Tab Navigation
+        const settingsNavItems = document.querySelectorAll('[data-settings-tab]');
+        const settingsTabs = document.querySelectorAll('.settings-tab');
+        
+        settingsNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                settingsNavItems.forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                item.classList.add('active');
+                
+                // Get the tab name
+                const tabName = item.getAttribute('data-settings-tab');
+                
+                // Hide all tabs
+                settingsTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Show the selected tab
+                const selectedTab = document.getElementById(`${tabName}Settings`);
+                if (selectedTab) {
+                    selectedTab.classList.add('active');
+                }
+            });
+        });
+        
+        // Dashboard Action Buttons
+        document.getElementById('addFundsBtn').addEventListener('click', () => {
+            showSuccessModal('Add Funds feature would open here. In a real app, you would be able to add funds to your account.');
+        });
+        
+        document.getElementById('sendMoneyBtn').addEventListener('click', () => {
+            showPage('transfers');
+        });
+        
+        document.getElementById('payBillsBtn').addEventListener('click', () => {
+            showSuccessModal('Bill Pay feature would open here. In a real app, you would be able to pay your bills.');
+        });
+        
+        document.getElementById('investNowBtn').addEventListener('click', () => {
+            showPage('investments');
+        });
+        
+        document.getElementById('withdrawBtn').addEventListener('click', () => {
+            showSuccessModal('Withdraw Funds feature would open here. In a real app, you would be able to withdraw funds from your account.');
+        });
+        
+        document.getElementById('viewAllTransactions').addEventListener('click', () => {
+            showSuccessModal('View All Transactions feature would open here. In a real app, you would see all your transaction history.');
+        });
+        
+        // Investment Page Buttons
+        document.querySelectorAll('.investment-card .btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                const investmentName = this.closest('.investment-card').querySelector('h4').textContent;
+                showSuccessModal(`You've started the investment process for ${investmentName}. In a real app, you would complete the investment purchase.`);
+            });
+        });
+        
+        // Toggle Switches
+        document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const settingName = this.closest('.settings-option').querySelector('h4').textContent;
+                const status = this.checked ? 'enabled' : 'disabled';
+                console.log(`${settingName} ${status}`);
             });
         });
         
@@ -1221,43 +2365,11 @@
         window.addEventListener('scroll', fadeInOnScroll);
         window.addEventListener('load', fadeInOnScroll);
         
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // Close mobile menu if open
-                    navLinks.classList.remove('active');
-                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-                    
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
+        // Initialize the page
+        fadeInOnScroll();
         
-        // Simulate loading state for dashboard buttons
-        const quickActionButtons = document.querySelectorAll('.sidebar-actions button');
-        quickActionButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const originalText = this.textContent;
-                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-                this.disabled = true;
-                
-                setTimeout(() => {
-                    this.textContent = originalText;
-                    this.disabled = false;
-                    alert('Action completed successfully!');
-                }, 2000);
-            });
-        });
+        // Show home page by default
+        showPage('home');
     </script>
 </body>
 </html>
